@@ -109,7 +109,7 @@ function build(points, cfg, plan, now) {
   const startT = Date.parse(cfg.startDate + "T00:00:00Z") - 14 * 36e5; // ignore anything from before the trip
   const pts = points.filter((p) => p.t <= cutoff && p.t >= startT).sort((a, b) => a.t - b.t);
   const out = { v: 1, updated: new Date(now).toISOString(), hiker: cfg.hikerName, start: cfg.startDate, tz, total: TOTAL, demo: !!cfg.demo, delayHours: cfg.delayHours || 0, points: pts.length, latest: null, days: [], messages: [], stats: {}, recent: [] };
-  if (cfg.mapshareName && cfg.allowMessages !== false) out.mapshare = cfg.mapshareName;
+  if (cfg.mapshareName && cfg.allowMessages === true) out.mapshare = cfg.mapshareName;
   if (cfg.demo) out.demoNow = new Date(now).toISOString();
   if (!pts.length) return out;
 

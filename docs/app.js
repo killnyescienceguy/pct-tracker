@@ -159,7 +159,7 @@
 
     /* Messages */
     P.notes.appendChild($("<div class='card'><h2>Messages from the trail</h2>" + (T.messages.length ? T.messages.slice().reverse().map(function (m) {
-      return "<div class='msg'><p>" + esc(m.text) + "</p><span>" + new Date(m.t).toLocaleString("en-US", { timeZone: T.tz, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " · mile " + num(m.mile) + "</span></div>"; }).join("") : "<p class='note' style='margin:0'>No messages yet.</p>") + "</div>"));
+      return "<div class='msg'><p>" + esc(m.text) + "</p><span>" + new Date(m.t).toLocaleString("en-US", { timeZone: T.tz, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " · mile " + num(m.mile) + "</span></div>"; }).join("") : "<p class='note' style='margin:0'>No messages yet. Notes sent from the tracker will appear here.</p>") + "</div>"));
     if (T.mapshare) {
       var mu = "https://share.garmin.com/" + encodeURIComponent(T.mapshare);
       P.notes.insertBefore($("<div class='card'><h2>Send " + name + " a message</h2><p class='note' style='margin-top:0'>Messages travel by satellite to the tracker. The button opens Garmin's map page. Tap the message button beside " + name + "'s name there (it says <b>Send a message to this user</b>), add your name so " + name + " knows who it is from, and keep it short (about 160 characters).</p><div class='btns'><a class='cta' href='" + mu + "' target='_blank' rel='noopener'>✉️ Write a message</a></div><p class='note'>It arrives the next time the tracker is on and can see the sky, so a reply may take hours or even a few days. Satellite messages are limited each month, so one good message beats five short ones.</p></div>"), P.notes.firstChild);
