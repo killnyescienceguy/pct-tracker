@@ -76,6 +76,7 @@ function climb(m0, m1) {
 const STOPS = JSON.parse(fs.readFileSync(path.join(D, "stops.json"), "utf8"));
 const MARKS = JSON.parse(fs.readFileSync(path.join(D, "landmarks.json"), "utf8"));
 function describe(mile, off) {
+  if (off > 10) return { near: "about " + Math.round(off) + " miles away from the trail", section: null, prev: null, next: null, away: true };
   let ns = null; for (const s of STOPS) if (!ns || Math.abs(s.mile - mile) < Math.abs(ns.mile - mile)) ns = s;
   const prev = STOPS.filter((s) => s.mile <= mile + 0.05).pop() || STOPS[0];
   const next = STOPS.find((s) => s.mile > mile + 0.05) || null;
