@@ -1,8 +1,8 @@
 {
   "hikerName": "Killian",
-  "mapshareName": "",
+  "mapshareName": "KillianPCT",
   "startDate": "2027-05-06",
   "timeZone": "America/Los_Angeles",
   "delayHours": 0,
-  "demo": true
+  "demo": false
 }
