@@ -80,3 +80,4 @@ svg text { fill:var(--ink2); font-size:11px; font-family:inherit; }
 .mk { width:22px; text-align:center; color:var(--ink2); flex:none; }
 .got .mk { color:var(--good); font-weight:700; }
 [hidden] { display:none !important; }
+.cta { display:inline-block; font-weight:600; padding:11px 20px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; }

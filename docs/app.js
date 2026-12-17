@@ -160,6 +160,12 @@
     /* Messages */
     P.notes.appendChild($("<div class='card'><h2>Messages from the trail</h2>" + (T.messages.length ? T.messages.slice().reverse().map(function (m) {
       return "<div class='msg'><p>" + esc(m.text) + "</p><span>" + new Date(m.t).toLocaleString("en-US", { timeZone: T.tz, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " · mile " + num(m.mile) + "</span></div>"; }).join("") : "<p class='note' style='margin:0'>No messages yet.</p>") + "</div>"));
+    if (T.mapshare) {
+      var mu = "https://share.garmin.com/" + encodeURIComponent(T.mapshare);
+      P.notes.insertBefore($("<div class='card'><h2>Send " + name + " a message</h2><p class='note' style='margin-top:0'>Messages travel by satellite to the tracker. The button opens Garmin's map page. Choose <b>Message</b> there, add your name so " + name + " knows who it is from, and keep it short (about 160 characters).</p><div class='btns'><a class='cta' href='" + mu + "' target='_blank' rel='noopener'>✉️ Write a message</a></div><p class='note'>It arrives the next time the tracker is on and can see the sky, so a reply may take hours or even a few days. Satellite messages are limited each month, so one good message beats five short ones.</p></div>"), P.notes.firstChild);
+      P.now.appendChild($("<div class='btns' style='margin:0 0 14px'><button id='toMsg'>✉️ Send " + name + " a message</button></div>"));
+      document.getElementById("toMsg").onclick = function () { showTab("notes"); window.scrollTo(0, 0); };
+    }
     P.notes.appendChild($("<div class='card'><h2>How this page works</h2><p class='note' style='margin-top:0'>The location comes from a small Garmin satellite tracker. While it is switched on it sends a point every few minutes, and this page checks for new points about every 15 to 30 minutes.</p><p class='note'><b>If the dot has not moved:</b> the tracker is usually off at night and in town, and it can lose the sky in deep canyons and thick forest. Gaps of several hours, or a full day in town, are normal.</p><p class='note'><b>This page is not for emergencies.</b> The tracker has its own SOS button that reaches rescue services directly, anywhere on the trail.</p><p class='note'>Times are Pacific time. Miles, climbing and place names come from Halfmile Project trail data, so they can be a mile or two off.</p></div>"));
 
     drawMap();
