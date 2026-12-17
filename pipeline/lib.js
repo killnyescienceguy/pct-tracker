@@ -175,6 +175,12 @@ function build(points, cfg, plan, now) {
   st.climbed = done.concat(out.days.filter((d) => d.partial)).reduce((s, d) => s + d.up, 0);
   st.pct = +((L.mile / TOTAL) * 100).toFixed(1);
   st.left = +(TOTAL - L.mile).toFixed(1);
+  const withHigh = out.days.filter((d) => d.high != null);
+  st.highest = withHigh.length ? withHigh.reduce((b, d) => (d.high > b.high ? d : b)) : null;
+  st.highest = st.highest ? { ft: st.highest.high, date: st.highest.date } : null;
+  st.mostClimb = hikes.length ? hikes.reduce((b, d) => (d.up > b.up ? d : b)) : null;
+  st.mostClimb = st.mostClimb ? { ft: st.mostClimb.up, date: st.mostClimb.date } : null;
+  if (plan && plan.endOfDayMile) out.plan = { start: plan.start, miles: plan.endOfDayMile };
   if (plan && plan.endOfDayMile) {
     const pm = plan.endOfDayMile, pd0 = dayNum(plan.start);
     const k = pm.findIndex((m) => m >= L.mile - 0.05); // plan day whose end reaches this mile
